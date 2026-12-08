@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fmultuscni-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/multuscni) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/multuscni)](https://hub.docker.com/r/readystack/multuscni) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/multuscni) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fmultuscni-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/multuscni) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/multuscni)](https://hub.docker.com/r/readystack/multuscni)
 
 # Multus CNI: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/multuscni:v4.3.2-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/multuscni:v4.3.2-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v4.3.2-CE-ubuntu24.04-r3](https://github.com/readystack-dev/multuscni/releases/tag/v4.3.2-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/multuscni:v4.3.2-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/multuscni/tags), manifest digest `sha256:c756394f10bf375ad51f83eda98d3f6a88b5cafebd5c81eaff86fa2d44cb746e`
+- Release: [v4.3.2-CE-ubuntu24.04-r4](https://github.com/readystack-dev/multuscni/releases/tag/v4.3.2-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/multuscni:v4.3.2-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/multuscni/tags), manifest digest `sha256:9ea31f315db409dee482a210a4c66a6458c6bd00595dd7904427aa77fd54fb61`
 - Product page: https://readystack.dev/products/multuscni
-- Source and build recipe: https://readystack.dev/products/multuscni/recipe
-- Build trail: https://readystack.dev/products/multuscni/trail/v4.3.2-CE-ubuntu24.04-r3
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=multuscni
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A team runs workloads that must also sit on a separate VLAN. With
 
 From the upstream project's own description: https://github.com/k8snetworkplumbingwg/multus-cni.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-20 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 7 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`multuscni`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-20; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/multuscni.
-
 Multus CNI is distributed under its upstream licence (Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v4.3.2-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/multuscni/releases/tag/v4.3.2-CE-ubuntu24.04-r3): `ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r3.tar.gz` (437.5 MB), SHA-256 `74a12157d43c1b402709c0089010bcedae8e43995d97117d3c127fda23aeeb2c`.
+From the [v4.3.2-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/multuscni/releases/tag/v4.3.2-CE-ubuntu24.04-r4): `ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.tar.gz` (437.5 MB), SHA-256 `72305a508716888f9f4bc50dd40c7020a7c940f15159bc8da4aa2804528bf985`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r3.tar.gz
-cd v4.3.2-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.tar.gz
+cd v4.3.2-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
