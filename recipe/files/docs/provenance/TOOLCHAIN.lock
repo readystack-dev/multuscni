@@ -1,5 +1,11 @@
 {
-  "apt_refresh": [],
+  "apt_refresh": [
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc6",
+      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    }
+  ],
   "binaries_from_component_images": [],
   "binaries_from_source": [
     {
@@ -103,7 +109,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1405,
+  "chain_id": 1520,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
@@ -124,13 +130,13 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+      "ref": "golang:1.26.12-bookworm",
       "role": "builder"
     },
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+      "ref": "golang:1.26.12-bookworm",
       "role": "offline_builder"
     },
     {
@@ -154,16 +160,16 @@
       "GOOS": "linux",
       "GOTOOLCHAIN": "local"
     },
-    "builder_image": "golang:1.26.11-bookworm",
+    "builder_image": "golang:1.26.12-bookworm",
     "commit": "1d81062afcb32eb7290fa28bcbc482c3d0c5cae9",
     "commit_epoch": 1792566118,
     "go_module_root": "gopkg.in/k8snetworkplumbingwg/multus-cni.v4",
     "go_version_required": "1.26.0",
     "ref": "v4.3.2",
     "repo": "https://github.com/k8snetworkplumbingwg/multus-cni",
-    "source_date_epoch": 1796194180,
+    "source_date_epoch": 1796790068,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.3.2-CE-ubuntu24.04-r4 was cut (2026-12-02T06:49:40Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1d81062afcb3, dated 2026-10-21T07:01:58Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v4.3.2-CE-ubuntu24.04-r5 was cut (2026-12-09T04:21:08Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1d81062afcb3, dated 2026-10-21T07:01:58Z (source.commit_epoch)."
   },
   "version": "v4.3.2"
 }

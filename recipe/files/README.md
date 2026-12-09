@@ -1,6 +1,6 @@
-# Build kit for `readystack/multuscni:v4.3.2-CE-ubuntu24.04-r4`
+# Build kit for `readystack/multuscni:v4.3.2-CE-ubuntu24.04-r5`
 
-This archive rebuilds the linux/amd64 image `readystack/multuscni:v4.3.2-CE-ubuntu24.04-r4` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:1a8e00ae8869af658237ca3e72bf83f4f7e72a349cedb42ab2557e0d904a96ca` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/multuscni:v4.3.2-CE-ubuntu24.04-r5` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:aea940111082336022afa22ab61bf1e8851f542fae06ff9cb3dbd125120e1811` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/multuscni; the product page is https://readystack.dev/products/multuscni.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.tar.gz    # -p keeps each file's mode
-cd v4.3.2-CE-ubuntu24.04-r4
+tar -xpzf ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r5.tar.gz    # -p keeps each file's mode
+cd v4.3.2-CE-ubuntu24.04-r5
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.rebuild.json.sigstore https://readystack.dev/api/kit/multuscni/v4.3.2-CE-ubuntu24.04-r4/files/ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r4.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r5.rebuild.json.sigstore https://readystack.dev/api/kit/multuscni/v4.3.2-CE-ubuntu24.04-r5/files/ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r5.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-multuscni-v4.3.2-CE-ubuntu24.04-r5.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

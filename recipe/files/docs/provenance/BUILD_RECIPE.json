@@ -1,17 +1,17 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "multuscni",
-  "image": "readystack/multuscni:v4.3.2-CE-ubuntu24.04-r4",
+  "image": "readystack/multuscni:v4.3.2-CE-ubuntu24.04-r5",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/k8snetworkplumbingwg/multus-cni",
     "ref": "v4.3.2",
     "commit": "1d81062afcb32eb7290fa28bcbc482c3d0c5cae9",
-    "builder_image": "golang:1.26.11-bookworm",
+    "builder_image": "golang:1.26.12-bookworm",
     "go_module_root": "gopkg.in/k8snetworkplumbingwg/multus-cni.v4",
     "go_version_required": "1.26.0",
-    "source_date_epoch": 1796194180,
-    "source_date_epoch_provenance": "the time release v4.3.2-CE-ubuntu24.04-r4 was cut (2026-12-02T06:49:40Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1d81062afcb3, dated 2026-10-21T07:01:58Z (source.commit_epoch).",
+    "source_date_epoch": 1796790068,
+    "source_date_epoch_provenance": "the time release v4.3.2-CE-ubuntu24.04-r5 was cut (2026-12-09T04:21:08Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1d81062afcb3, dated 2026-10-21T07:01:58Z (source.commit_epoch).",
     "build_env": {
       "CGO_ENABLED": "0",
       "GOOS": "linux",
