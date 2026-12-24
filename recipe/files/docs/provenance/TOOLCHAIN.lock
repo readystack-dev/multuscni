@@ -1,9 +1,9 @@
 {
   "apt_refresh": [
     {
-      "min_version": "2.39-0ubuntu8.13",
+      "min_version": "2.39-0ubuntu8.14",
       "package": "libc6",
-      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+      "reason": "UBUNTU-CVE-2026-146837: libc6 2.39-0ubuntu8.13 -> 2.39-0ubuntu8.14"
     }
   ],
   "binaries_from_component_images": [],
@@ -109,7 +109,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1637,
+  "chain_id": 1740,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
@@ -167,9 +167,9 @@
     "go_version_required": "1.26.0",
     "ref": "v4.3.2",
     "repo": "https://github.com/k8snetworkplumbingwg/multus-cni",
-    "source_date_epoch": 1797396552,
+    "source_date_epoch": 1798106679,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.3.2-CE-ubuntu24.04-r6 was cut (2026-12-16T04:49:12Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1d81062afcb3, dated 2026-10-21T07:01:58Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v4.3.2-CE-ubuntu24.04-r7 was cut (2026-12-24T10:04:39Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1d81062afcb3, dated 2026-10-21T07:01:58Z (source.commit_epoch)."
   },
   "version": "v4.3.2"
 }

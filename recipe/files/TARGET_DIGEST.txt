@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:762f6389d53337a007a01c36b48f547c62623ba78917e513d7f24315eff08519
-config_digest=sha256:5e3d9c862aa451c2db23bac117dce4fef8a7a97acd41e678def73e842c2d83e1
-tag=readystack/multuscni:v4.3.2-CE-ubuntu24.04-r6
+image_manifest_digest=sha256:044968a0ef3e0ed4ed40fcde27bc51edef5d23674512ab6cd501f24e5577f7ab
+config_digest=sha256:926402ad8917167f3de8ffec460d19acfc3e3428d0571bc2b605f221c974b8ea
+tag=readystack/multuscni:v4.3.2-CE-ubuntu24.04-r7
 probe_port=80
 probe_path=/
 probe_timeout=180
